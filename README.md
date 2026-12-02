@@ -2,7 +2,7 @@
 
 # AI Prompts for App Developers
 
-Six copy-paste prompts for building mobile apps with AI: from a sketch to a working screen, bug fixes, tests, refactors, store listings and launch posts. They work in any chat assistant and as slash commands in Claude Code.
+Copy-paste prompts for building mobile apps with AI: from a sketch to a working screen, bug fixes, tests, refactors, store listings, launch posts and screen transitions by name. They work in any chat assistant and as slash commands in Claude Code.
 
 **Full guide and updates:** [gorkemkara.net/prompts/ship-faster](https://gorkemkara.net/prompts/ship-faster)
 
@@ -16,6 +16,7 @@ Six copy-paste prompts for building mobile apps with AI: from a sketch to a work
 | 04 | [Tests for what I just built](prompts/04-tests-for-what-i-just-built.md) | Generate tests for a feature you just finished, focused on how real users break things. |
 | 05 | [Refactor without breaking](prompts/05-refactor-without-breaking.md) | Refactor a file for readability with a plan-first, step-by-step flow and no behaviour change. |
 | 06 | [Launch post in my voice](prompts/06-launch-post-in-my-voice.md) | Draft a launch post that sounds like you, based on posts you wrote yourself. |
+| 08 | [Name the transition](prompts/08-name-the-transition.md) | 8 named screen transitions with one prompt each for Jetpack Compose and SwiftUI. |
 
 Each prompt file explains when to use it, what to paste in, what you get back and tips from real use.
 
@@ -40,6 +41,27 @@ Then run, for example:
 /fix-the-bug-explain-why TypeError in CartViewModel when the list is empty
 ```
 Whatever you type after the command is passed in as `$ARGUMENTS`.
+
+## Screen transitions by name
+
+"Make it smoother" means nothing to an AI. Say the name of the transition and you get that animation:
+
+| Transition | Use it for |
+|---|---|
+| Crossfade | switching content in one area: tabs, loading → loaded |
+| Slide / push | going deeper: list → detail |
+| Shared element (hero) | the same image or title on both screens |
+| Container transform | a card that grows into its own screen |
+| Scale + fade | dialogs, menus, popovers |
+| Bottom sheet | short side tasks: filters, share, pickers |
+| Parallax scroll | detail pages with a big header image |
+| Matched geometry morph | a button that turns into a panel on the same screen |
+
+Each one has a Compose and a SwiftUI prompt with the real API names in [`prompts/08-name-the-transition.md`](prompts/08-name-the-transition.md). In Claude Code:
+```
+/name-the-transition container transform from ProductCard to ProductDetailScreen
+```
+Demo and all 8 prompts on one page: [gorkemkara.net/ai/screen-transitions](https://gorkemkara.net/ai/screen-transitions)
 
 ## Examples
 
