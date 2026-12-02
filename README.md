@@ -2,7 +2,7 @@
 
 # AI Prompts for App Developers
 
-Copy-paste prompts for building mobile apps with AI: from a sketch to a working screen, bug fixes, tests, refactors, store listings, launch posts and screen transitions by name. They work in any chat assistant and as slash commands in Claude Code.
+Copy-paste prompts for building mobile apps with AI: from a sketch to a working screen, bug fixes, tests, refactors, store listings, launch posts, screen transitions by name and an App Review precheck. Plus a one-page DESIGN.md template your agent reads before touching UI. They work in any chat assistant and as slash commands in Claude Code.
 
 **Full guide and updates:** [gorkemkara.net/prompts/ship-faster](https://gorkemkara.net/prompts/ship-faster)
 
@@ -17,6 +17,7 @@ Copy-paste prompts for building mobile apps with AI: from a sketch to a working 
 | 05 | [Refactor without breaking](prompts/05-refactor-without-breaking.md) | Refactor a file for readability with a plan-first, step-by-step flow and no behaviour change. |
 | 06 | [Launch post in my voice](prompts/06-launch-post-in-my-voice.md) | Draft a launch post that sounds like you, based on posts you wrote yourself. |
 | 08 | [Name the transition](prompts/08-name-the-transition.md) | 8 named screen transitions with one prompt each for Jetpack Compose and SwiftUI. |
+| 09 | [App Review precheck](prompts/09-app-review-precheck.md) | Check an iOS app against guidelines 4.3, 5.1.1(v), 2.1, 3.1.1 and the demo account before you submit, with file:line for every finding. |
 
 Each prompt file explains when to use it, what to paste in, what you get back and tips from real use.
 
@@ -62,6 +63,30 @@ Each one has a Compose and a SwiftUI prompt with the real API names in [`prompts
 /name-the-transition container transform from ProductCard to ProductDetailScreen
 ```
 Demo and all 8 prompts on one page: [gorkemkara.net/ai/screen-transitions](https://gorkemkara.net/ai/screen-transitions)
+
+## DESIGN.md template for mobile apps
+
+A real DESIGN.md beats 40 messages of "make it look nicer". [`templates/DESIGN.md`](templates/DESIGN.md) is one page:
+
+- 1 accent color and where it's allowed
+- 5 text sizes, that's it
+- spacing 4 / 8 / 16 / 24 / 32
+- every screen has loading, empty, error and content
+- a banned list: gradients on cards, fake stats, emoji as icons, placeholder text
+
+Copy it to your repo root, fill in the brackets, and point your agent at it:
+```bash
+cp templates/DESIGN.md ./DESIGN.md
+echo "Read DESIGN.md before creating or changing any UI." >> CLAUDE.md
+```
+
+## App Review precheck
+
+Before you press Submit, let the agent read the project and check the rules that reject the most apps: 4.3 spam, 5.1.1(v) account deletion, 2.1 completeness, 3.1.1 in-app purchase and the demo account. Every finding cites a file and line, anything it can't see in code is marked CHECK MANUALLY.
+```
+/app-review-precheck demo account: review@example.com, login with email code
+```
+Prompt version for any assistant: [`prompts/09-app-review-precheck.md`](prompts/09-app-review-precheck.md)
 
 ## Examples
 
